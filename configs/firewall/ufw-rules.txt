@@ -1,0 +1,5 @@
+# UFW configured rules
+
+Added user rules (see 'ufw status' for running firewall):
+ufw allow from 192.168.122.66 to 192.168.122.110 port 80 proto tcp
+ufw allow in on enp7s0 from 10.77.0.10 to 10.77.0.20 port 80 proto tcp

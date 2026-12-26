@@ -1,0 +1,23 @@
+# WAF Lab Environment
+
+Date: 2026-12-26
+Hostname: chinedum-Standard-PC-Q35-ICH9-2009
+
+## Network interfaces
+lo               UNKNOWN        127.0.0.1/8 ::1/128
+enp1s0           UP             192.168.122.110/24 fe80::5054:ff:fe0f:c6/64
+enp7s0           UP             10.77.0.20/24
+safeline-ce      DOWN           192.168.0.1/24
+docker0          DOWN           172.17.0.1/16
+
+## Relevant packages
+libmodsecurity3t64:amd64 3.0.14-1build2
+libnginx-mod-http-modsecurity 1.0.3-2build6
+modsecurity-crs 3.3.8-1
+nginx 1.28.3-2ubuntu1.16
+
+## Services
+active
+active
+active
+active

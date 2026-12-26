@@ -1,0 +1,6 @@
+# Extracted NGINX global settings
+# Review against the active /etc/nginx/nginx.conf
+
+22:	server_tokens off; # Recommended practice is to turn this off
+41:	log_format waf_combined
+50:	access_log /var/log/nginx/access.log waf_combined;

@@ -1,0 +1,17 @@
+# NGINX configuration validation
+
+2026/12/26 14:40:23 [notice] 11396#11396: ModSecurity-nginx v1.0.3 (rules loaded inline/local/remote: 0/1855/0)
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+
+# ModSecurity configuration indicators
+7:SecRuleEngine On
+16:SecRequestBodyAccess On
+45:SecRequestBodyLimit 13107200
+46:SecRequestBodyNoFilesLimit 131072
+53:SecRequestBodyLimitAction Reject
+242:SecAuditEngine RelevantOnly
+246:SecAuditLogParts ABIJDEFHZ
+
+# CRS rule count
+2026/12/26 14:40:23 [notice] 11406#11406: ModSecurity-nginx v1.0.3 (rules loaded inline/local/remote: 0/1855/0)

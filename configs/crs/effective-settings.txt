@@ -1,0 +1,12 @@
+# Effective OWASP CRS initialization settings
+# Extracted from REQUEST-901-INITIALIZATION.conf
+
+SecRule &TX:inbound_anomaly_score_threshold "@eq 0" \
+    setvar:'tx.inbound_anomaly_score_threshold=5'"
+SecRule &TX:outbound_anomaly_score_threshold "@eq 0" \
+    setvar:'tx.outbound_anomaly_score_threshold=4'"
+SecRule &TX:paranoia_level "@eq 0" \
+    setvar:'tx.paranoia_level=1'"
+SecRule &TX:executing_paranoia_level "@eq 0" \
+    setvar:'tx.executing_paranoia_level=%{TX.PARANOIA_LEVEL}'"
+SecRule TX:executing_paranoia_level "@lt %{tx.paranoia_level}" \

@@ -1,0 +1,48 @@
+# Secrets and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.der
+secrets/
+credentials/
+
+# Logs and audit data
+*.log
+logs/
+audit/
+reports/raw/
+
+# Session data
+*.cookie
+cookies.txt
+*-cookies.txt
+juice-headers.txt
+juice-response.json
+dvwa-*.txt
+
+# Backups and temporary files
+*.bak
+*.tmp
+*.swp
+*~
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Build artefacts
+node_modules/
+target/
+dist/
+build/
+
+# Virtual machines and disk images
+*.qcow2
+*.qcow
+*.vdi
+*.vmdk
+*.iso
