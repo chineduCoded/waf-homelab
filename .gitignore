@@ -8,6 +8,7 @@
 *.p12
 *.pfx
 *.der
+.idea
 secrets/
 credentials/
 
