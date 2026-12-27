@@ -125,6 +125,9 @@ matched.
 feature works correctly.
 - Some method responses may originate from NGINX, ModSecurity
 or the upstream application.
+- The recorded firewall rules include a NAT-side TCP port 80 exception
+  that was outside this assessment's isolated-interface test scope;
+  the NAT virtual-host configuration was not available for verification.
 - Request-body tests against the application root do not prove
 that an application endpoint processed the submitted body.
 - The results do not constitute a formal penetration test

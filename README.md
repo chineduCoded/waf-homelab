@@ -57,9 +57,9 @@ These results apply to the tested cases and do not establish complete protection
 ## Repository structure
 
 - `configs/` — NGINX, ModSecurity, CRS and firewall snapshots.
-- `docs/` — Environment, architecture, deployment, methodology and findings.
-- `scripts/` — Test and deployment automation.
-- `reports/` — Final assessment report.
+- `docs/` — Environment, architecture, configuration, deployment, testing methodology and assessment findings.
+
+The repository includes no test or deployment scripts or separate report artifacts; the assessment findings are documented in `docs/findings.md`.
 
 ## Limitations
 

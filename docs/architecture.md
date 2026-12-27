@@ -11,8 +11,9 @@ It consists of three principal systems:
 - Kali Linux: attacker and security testing workstation.
 - Ubuntu Server: WAF defender and application host.
 
-The lab uses an isolated libvirt network to separate security testing
-traffic from the ordinary NAT network.
+The lab uses an isolated libvirt network as a separate segment for
+security testing. The recorded firewall configuration also permits a
+TCP port 80 path over the NAT network, as described below.
 
 ## 2. Network topology
 
@@ -36,8 +37,12 @@ traffic from the ordinary NAT network.
 | Kali | eth0 | 192.168.122.66 |
 | Ubuntu | enp1s0 | 192.168.122.110 |
 
-The NAT interfaces provide ordinary network connectivity.
-The isolated lab interfaces carry WAF assessment traffic.
+The NAT interfaces provide ordinary network connectivity. The isolated
+interfaces are the intended path for WAF assessment traffic, but the
+recorded firewall rules also allow TCP port 80 from Kali's NAT address
+to Ubuntu's NAT address. The NAT virtual-host configuration is not
+included, so the service available through that additional path is
+unverified.
 
 Neither lab interface uses the NAT interface as its default gateway.
 
@@ -73,6 +78,7 @@ Neither lab interface uses the NAT interface as its default gateway.
                     Juice Shop             DVWA
                     127.0.0.1:3000       127.0.0.1:8081
                     (wildcard listener)  Apache loopback
+```
 
 Note: Juice Shop currently listens on a wildcard address (*:3000).
 The diagram shows its configured reverse-proxy upstream, not its
@@ -90,6 +96,10 @@ actual socket binding. UFW restricts direct inbound access.
 8. Permitted requests are forwarded to the appropriate backend.
 9. NGINX returns the application response to Kali.
 
+Requests with an unrecognized Host header on the isolated listener are
+handled by its default server, which closes the connection using
+NGINX's non-standard 444 code instead of proxying to either application.
+
 ## 5. Security boundaries
 
 ### Network boundary
@@ -97,8 +107,10 @@ The isolated libvirt network separates lab traffic from the
 ordinary NAT network.
 
 ### Firewall boundary
-UFW uses a default-deny incoming policy. Explicit exceptions
-permit the required WAF HTTP traffic.
+UFW uses a default-deny incoming policy. Recorded exceptions permit
+TCP port 80 over both the isolated lab addresses and the NAT addresses;
+the NAT-side destination service is not verified by the included
+configuration snapshots.
 
 ### Application boundary
 NGINX exposes the protected applications through virtual hosts.

@@ -43,7 +43,7 @@ The Ubuntu defender uses:
 - Apache, MariaDB and DVWA
 
 The recorded package versions are available in
-environment-extracted.txt and environment.md.
+`environment-extracted.txt` and `environment.md` in the `docs/` directory.
 
 ## 5. NGINX and ModSecurity
 
@@ -53,13 +53,16 @@ The relevant configuration snapshots are:
 
 - configs/nginx/waf-lab-isolated.conf
 - configs/nginx/global-settings.txt
-- configs/modsecurity/modsecurity.conf.example
+- configs/modsecurity/modsecurity.conf.snapshot (reference snapshot, not the active lab configuration)
 - configs/modsecurity/modsecurity-waf-lab.conf
 
 The isolated virtual hosts listen on 10.77.0.20:80.
+The isolated snapshot also closes connections with unrecognized Host
+headers on `10.77.0.20:80` using NGINX's non-standard 444 code; it does
+not describe the behavior of the separate NAT listener.
 
-The existing NAT virtual host and loopback default site
-were preserved during deployment.
+The existing NAT virtual host and loopback default site were preserved
+during deployment, but their configurations are not included here.
 
 ## 6. OWASP CRS
 
@@ -73,7 +76,10 @@ The recorded configuration includes:
 - CRS rule files.
 - Response exclusions after CRS.
 
-The NGINX configuration test reported 1,855 locally loaded rules.
+The captured NGINX configuration test output dated 2026-12-26 reported
+1,855 locally loaded rules. It predates the default-server addition in
+the current isolated NGINX snapshot; validate the updated configuration
+before deployment.
 
 ## 7. Application integration
 
@@ -106,6 +112,11 @@ The isolated WAF exception permits TCP port 80 from:
 to:
 
 10.77.0.20
+
+The recorded firewall rules also permit TCP port 80 from Kali's NAT
+address (192.168.122.66) to Ubuntu's NAT address (192.168.122.110).
+The NAT virtual-host configuration is not included, so the service
+available through that path is unverified.
 
 See configs/firewall/ for the recorded firewall snapshots.
 
@@ -146,6 +157,8 @@ with the isolated virtual-host snapshot.
 
 The lab was deployed alongside an existing NAT virtual host
 and loopback default site. Preserve those distinctions.
+Those additional virtual-host configurations are not included in this
+repository's snapshots.
 
 The Juice Shop wildcard listener on port 3000 is documented
 as a defence-in-depth limitation.

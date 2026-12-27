@@ -130,14 +130,18 @@ The request exceeded the ModSecurity total body limit of
 
 UFW is active with default-deny incoming policy.
 
-The isolated firewall exception permits Kali to reach
-the WAF on TCP port 80.
+The isolated firewall exception permits Kali to reach the WAF on TCP
+port 80. The recorded rules also permit TCP port 80 from Kali's NAT
+address (192.168.122.66) to Ubuntu's NAT address (192.168.122.110).
+The NAT virtual-host configuration is not included, and this second
+path was not assessed.
 
 Direct connection attempts from Kali to Ubuntu ports
 3000 and 8081 timed out during testing.
 
-These observations support the configured restrictions.
-They do not prove that every possible network path is blocked.
+These observations support the tested restrictions from Kali's
+isolated interface. They do not validate the separate NAT-side HTTP
+allow rule or prove that every possible network path is blocked.
 
 ## 9. Security headers and server disclosure
 
@@ -248,7 +252,7 @@ Each header appeared once in the tested responses.
 
 Direct backend connection attempts from Kali to the Ubuntu defender on ports 3000, 8081 and 3306 remained unavailable.
 
-The UFW default-deny incoming policy and the configured TCP port 80 exception were retained.
+The UFW default-deny incoming policy and the recorded TCP port 80 exceptions were retained.
 
 These checks confirm the tested network restrictions from the Kali lab interface. They do not establish that every possible network path is inaccessible.
 

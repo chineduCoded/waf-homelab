@@ -59,9 +59,12 @@ Assessment date: 2026-12-26
 - DVWA Apache backend: 127.0.0.1:8081
 - MariaDB: 127.0.0.1:3306
 
-UFW is active with default-deny incoming policy.
-The configured lab exception permits Kali (10.77.0.10)
-to access Ubuntu (10.77.0.20) on TCP port 80.
+UFW is active with default-deny incoming policy. The recorded rules
+permit TCP port 80 from Kali (10.77.0.10) to Ubuntu (10.77.0.20) on
+the isolated interface, and also from Kali's NAT address
+(192.168.122.66) to Ubuntu's NAT address (192.168.122.110). The NAT
+virtual-host configuration is not included, so the service reached by
+the second rule is unverified.
 
 ## Notes
 

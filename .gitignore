@@ -1,4 +1,5 @@
 # Secrets and credentials
+
 .env
 .env.*
 !.env.example
@@ -34,7 +35,7 @@ dvwa-*.txt
 .DS_Store
 Thumbs.db
 
-# Build artefacts
+# Build artifacts
 node_modules/
 target/
 dist/

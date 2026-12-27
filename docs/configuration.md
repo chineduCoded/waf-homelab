@@ -13,6 +13,10 @@ The two protected hostnames are:
 
 Both use TCP port 80 on 10.77.0.20.
 
+The isolated listener's default server closes connections with
+unrecognized Host headers using NGINX's non-standard 444 code rather
+than routing them to an application.
+
 The Juice Shop upstream is 127.0.0.1:3000.
 The DVWA upstream is 127.0.0.1:8081.
 
@@ -98,8 +102,11 @@ UFW default policy:
 - Outgoing: allow
 - Routed: deny
 
-The isolated lab exception allows TCP port 80 from
-10.77.0.10 to 10.77.0.20.
+The recorded rules allow TCP port 80 from 10.77.0.10 to 10.77.0.20
+on the isolated interface. They also allow TCP port 80 from Kali's
+NAT address (192.168.122.66) to Ubuntu's NAT address
+(192.168.122.110). The NAT virtual-host configuration is not included,
+so the service reachable through that second rule is unverified.
 
 The recorded firewall snapshots are under configs/firewall/.
 
@@ -116,10 +123,14 @@ This reduces the risk of retaining sensitive submitted data.
 
 ## 8. Configuration validation
 
-The recorded NGINX validation succeeded.
+The captured NGINX validation output dated 2026-12-26 reports success
+and 1,855 locally loaded rules. It predates the default-server addition
+in the current isolated NGINX snapshot; that updated snapshot has not
+been validated in a privileged runtime.
 
 The ModSecurity connector reported:
 
 0 inline rules / 1,855 local rules / 0 remote rules
 
-See docs/config-validation.txt for the captured validation output.
+See `config-validation.txt` in this directory for the captured
+validation output.
